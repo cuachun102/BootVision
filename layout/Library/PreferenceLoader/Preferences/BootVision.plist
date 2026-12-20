@@ -1,0 +1,10 @@
+{
+	entry = {
+		bundle = BootVisionPrefs;
+		cell = PSLinkCell;
+		detail = BVRootListController;
+		icon = icon.png;
+		isController = 1;
+		label = BootVision;
+	};
+}

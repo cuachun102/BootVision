@@ -1,0 +1,9 @@
+Package: com.bootvision.tweak
+Name: BootVision
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Description: Real-time boot and respring visualization (Apple Boot / Custom Boot themes) for Dopamine RootHide.
+Maintainer: BootVision
+Author: BootVision
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader

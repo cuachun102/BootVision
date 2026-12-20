@@ -168,7 +168,11 @@ def main():
 
     check_macho(os.path.join(root, required[0]), "BootVision.dylib", "dylib", ["UIKit", "Foundation"], forbid_deps=("Preferences",))
     bundle = os.path.join(root, "Library/PreferenceBundles/BootVisionPrefs.bundle")
-    check_macho(os.path.join(bundle, "BootVisionPrefs"), "BootVisionPrefs", "bundle", ["UIKit", "Foundation", "Preferences", "PhotosUI"])
+    # Preferences.framework is private and is already loaded by the Settings
+    # process on the target jailbreak. The bundle intentionally uses dynamic
+    # lookup so the macOS linker does not require an unavailable SDK copy.
+    check_macho(os.path.join(bundle, "BootVisionPrefs"), "BootVisionPrefs", "bundle", ["UIKit", "Foundation", "PhotosUI"])
+    warn("BootVisionPrefs: Preferences.framework is resolved at runtime by Settings (dynamic lookup)")
 
     print("\n[PreferenceLoader + bundle resources]")
     try:

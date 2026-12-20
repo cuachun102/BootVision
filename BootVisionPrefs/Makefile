@@ -9,6 +9,7 @@ BootVisionPrefs_FRAMEWORKS = UIKit Foundation PhotosUI
 # Preferences is a private iOS framework supplied by the target jailbreak.
 # Its headers are used at compile time, while the class is resolved by the
 # Settings process at runtime. Do not ask the macOS SDK linker to locate it.
+BootVisionPrefs_LDFLAGS = -undefined dynamic_lookup
 BootVisionPrefs_INSTALL_PATH = /Library/PreferenceBundles
 BootVisionPrefs_CFLAGS = -fobjc-arc -I../Sources/Core -I../Sources/Safety -Wno-deprecated-declarations
 BootVisionPrefs_RESOURCE_DIRS = Resources
